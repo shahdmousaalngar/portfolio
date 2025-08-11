@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shahd Mousa - Full Stack Web Developer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #334155;
+            background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-circle {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .logo h1 {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1e293b;
+        }
+
+        nav {
+            display: flex;
+            gap: 32px;
+        }
+
+        nav a {
+            color: #64748b;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #2563eb;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .hero-avatar {
+            width: 128px;
+            height: 128px;
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 32px;
+            color: white;
+            font-size: 48px;
+            font-weight: bold;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: bold;
+            color: #1e293b;
+            margin-bottom: 16px;
+        }
+
+        .hero .subtitle {
+            font-size: 20px;
+            color: #64748b;
+            margin-bottom: 24px;
+        }
+
+        .hero .description {
+            font-size: 18px;
+            color: #94a3b8;
+            margin-bottom: 32px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #2563eb;
+            border: 1px solid #2563eb;
+        }
+
+        .btn-outline:hover {
+            background: #2563eb;
+            color: white;
+        }
+
+        .hero-info {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            color: #64748b;
+        }
+
+        .hero-info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 64px 0;
+        }
+
+        .section-white {
+            background: white;
+        }
+
+        .section-gray {
+            background: #f8fafc;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: bold;
+            text-align: center;
+            color: #1e293b;
+            margin-bottom: 48px;
+        }
+
+        /* Grid Layouts */
+        .grid {
+            display: grid;
+            gap: 32px;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        .grid-4 {
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        }
+
+        /* Card Styles */
+        .card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: box-shadow 0.3s;
+        }
+
+        .card:hover {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            padding: 24px 24px 0;
+        }
+
+        .card-content {
+            padding: 24px;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2563eb;
+            margin-bottom: 8px;
+        }
+
+        .card-description {
+            color: #64748b;
+            margin-bottom: 16px;
+        }
+
+        /* Badge Styles */
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 14px;
+            font-weight: 500;
+            margin: 2px;
+        }
+
+        .badge-secondary {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .badge-outline {
+            background: transparent;
+            color: #2563eb;
+            border: 1px solid #2563eb;
+        }
+
+        /* Stats */
+        .stats {
+            display: flex;
+            gap: 32px;
+            margin-top: 24px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        /* Personal Info */
+        .personal-info {
+            background: linear-gradient(135deg, #dbeafe, #e0e7ff);
+            padding: 32px;
+            border-radius: 16px;
+        }
+
+        .personal-info h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 16px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            color: #64748b;
+        }
+
+        .icon {
+            width: 20px;
+            height: 20px;
+            color: #2563eb;
+        }
+
+        /* Experience Timeline */
+        .experience-item {
+            margin-bottom: 32px;
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: between;
+            align-items: start;
+            margin-bottom: 16px;
+        }
+
+        .experience-title {
+            color: #2563eb;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .experience-company {
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+
+        .experience-date {
+            background: #f1f5f9;
+            color: #475569;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 14px;
+            margin-left: auto;
+        }
+
+        .experience-list {
+            list-style: none;
+        }
+
+        .experience-list li {
+            display: flex;
+            align-items: start;
+            gap: 8px;
+            margin-bottom: 8px;
+            color: #64748b;
+        }
+
+        .bullet {
+            width: 6px;
+            height: 6px;
+            background: #2563eb;
+            border-radius: 50%;
+            margin-top: 8px;
+            flex-shrink: 0;
+        }
+
+        /* Service Cards */
+        .service-icon {
+            width: 48px;
+            height: 48px;
+            background: #dbeafe;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        /* Achievement Stats */
+        .achievement {
+            text-align: center;
+        }
+
+        .achievement-icon {
+            width: 64px;
+            height: 64px;
+            background: #dbeafe;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+
+        .achievement-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .achievement-label {
+            color: #64748b;
+        }
+
+        /* Contact Form */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        textarea.form-input {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            background: #1e293b;
+            color: white;
+            text-align: center;
+            padding: 32px 0;
+        }
+
+        footer p {
+            margin-bottom: 16px;
+        }
+
+        .footer-secondary {
+            color: #94a3b8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-info {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .stats {
+                justify-content: center;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-circle">SM</div>
+                    <h1>Shahd Mousa</h1>
+                </div>
+                <nav>
+                    <a href="#about">About</a>
+                    <a href="#education">Education</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#experience">Experience</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-avatar">SM</div>
+            <h1>Shahd Mousa Mousa</h1>
+            <p class="subtitle">Full Stack Web Developer specializing in Frontend Development</p>
+            <p class="description">
+                Computer Science student passionate about developing interactive and responsive web applications using the latest technologies
+            </p>
+            <div class="hero-buttons">
+                <a href="#" class="btn btn-primary">
+                    📥 Download CV
+                </a>
+                <a href="#contact" class="btn btn-outline">
+                    ✉️ Contact Me
+                </a>
+            </div>
+            <div class="hero-info">
+                <div class="hero-info-item">
+                    <span>📍</span>
+                    <span>Cairo, Egypt</span>
+                </div>
+                <div class="hero-info-item">
+                    <span>✉️</span>
+                    <span>Available for work</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-white">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="grid grid-2">
+                <div>
+                    <p style="font-size: 18px; color: #64748b; line-height: 1.6; margin-bottom: 24px;">
+                        I am a Computer Science student specializing in Full Stack Web Development with a focus on Frontend. I have experience in HTML, CSS, JavaScript and a passion for building responsive and user-friendly web interfaces.
+                    </p>
+                    <p style="font-size: 18px; color: #64748b; line-height: 1.6; margin-bottom: 24px;">
+                        I always strive to learn modern tools and contribute to real projects through continuous practice and collaboration.
+                    </p>
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat-number">3+</div>
+                            <div class="stat-label">Years of Study</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">5+</div>
+                            <div class="stat-label">Programming Languages</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">3</div>
+                            <div class="stat-label">Professional Training</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="personal-info">
+                    <h3>Personal Information</h3>
+                    <div class="info-item">
+                        <span class="icon">📍</span>
+                        <span>Cairo, Egypt</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="icon">✉️</span>
+                        <span>shahd.mousa.alngar@gmail.com</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="icon">📞</span>
+                        <span>+201144911553</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="icon">🌐</span>
+                        <span>Arabic (Native), English (B2)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="section-gray">
+        <div class="container">
+            <h2 class="section-title">Education & Certifications</h2>
+            <div class="grid grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Bachelor of Computer Science</div>
+                        <div class="card-description">Zagazig National University</div>
+                    </div>
+                    <div class="card-content">
+                        <p style="color: #64748b; margin-bottom: 8px;">Major: Computer Science and Aviation Information Systems</p>
+                        <p style="color: #94a3b8;">2022 - 2026</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Professional Certifications</div>
+                    </div>
+                    <div class="card-content">
+                        <div style="margin-bottom: 12px;">
+                            <div style="display: flex; align-items: start; gap: 12px;">
+                                <div class="bullet"></div>
+                                <div>
+                                    <p style="font-weight: 500; color: #374151;">Microsoft Office Certificate</p>
+                                    <p style="font-size: 14px; color: #94a3b8;">Ministry of Youth and Sports in collaboration with Microsoft</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 12px;">
+                            <div style="display: flex; align-items: start; gap: 12px;">
+                                <div class="bullet"></div>
+                                <div>
+                                    <p style="font-weight: 500; color: #374151;">C++ Programming Course</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <div style="display: flex; align-items: start; gap: 12px;">
+                                <div class="bullet"></div>
+                                <div>
+                                    <p style="font-weight: 500; color: #374151;">Python Programming Course</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section-white">
+        <div class="container">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="grid grid-3">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">💻 Programming & Tools</div>
+                    </div>
+                    <div class="card-content">
+                        <div>
+                            <span class="badge badge-secondary">Python</span>
+                            <span class="badge badge-secondary">C++</span>
+                            <span class="badge badge-secondary">JavaScript</span>
+                            <span class="badge badge-secondary">HTML</span>
+                            <span class="badge badge-secondary">CSS</span>
+                            <span class="badge badge-secondary">Laravel</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">🗄️ Databases</div>
+                    </div>
+                    <div class="card-content">
+                        <div>
+                            <span class="badge badge-secondary">SQL</span>
+                            <span class="badge badge-secondary">MySQL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">👥 Soft Skills</div>
+                    </div>
+                    <div class="card-content">
+                        <div>
+                            <span class="badge badge-outline">Teamwork</span>
+                            <span class="badge badge-outline">Communication</span>
+                            <span class="badge badge-outline">Time Management</span>
+                            <span class="badge badge-outline">Problem Solving</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section-gray">
+        <div class="container">
+            <h2 class="section-title">Professional Experience</h2>
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div class="card experience-item">
+                    <div class="card-content">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+                            <div>
+                                <div class="experience-title">Full Stack Web Developer Trainee</div>
+                                <div class="experience-company">National Telecommunications Institute - NTI</div>
+                            </div>
+                            <div class="experience-date">July - August 2025</div>
+                        </div>
+                        <ul class="experience-list">
+                            <li>
+                                <div class="bullet"></div>
+                                <span>Gained experience in developing web applications using HTML, CSS, JavaScript, Laravel, and MySQL</span>
+                            </li>
+                            <li>
+                                <div class="bullet"></div>
+                                <span>Trained in soft skills and worked on practical projects to apply acquired technical concepts</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card experience-item">
+                    <div class="card-content">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+                            <div>
+                                <div class="experience-title">Trainee</div>
+                                <div class="experience-company">National Air Navigation Services Company - NANSC</div>
+                            </div>
+                            <div class="experience-date">February 2024</div>
+                        </div>
+                        <ul class="experience-list">
+                            <li>
+                                <div class="bullet"></div>
+                                <span>Attended training course on air surveillance and navigation systems</span>
+                            </li>
+                            <li>
+                                <div class="bullet"></div>
+                                <span>Learned Aeronautical Information System (AIS) and Air Traffic Control (ATC)</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card experience-item">
+                    <div class="card-content">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+                            <div>
+                                <div class="experience-title">Trainee</div>
+                                <div class="experience-company">Ministry of Communications and Information Technology</div>
+                            </div>
+                            <div class="experience-date">July 2023</div>
+                        </div>
+                        <ul class="experience-list">
+                            <li>
+                                <div class="bullet"></div>
+                                <span>Completed intensive training course on infrastructure basics, networks, and cybersecurity</span>
+                            </li>
+                            <li>
+                                <div class="bullet"></div>
+                                <span>Gained basic knowledge of network concepts and digital security systems</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section-white">
+        <div class="container">
+            <h2 class="section-title">Offered Services</h2>
+            <div class="grid grid-3">
+                <div class="card">
+                    <div class="card-content">
+                        <div class="service-icon">🌐</div>
+                        <div class="card-title">Frontend Development</div>
+                        <p style="color: #64748b;">
+                            Design and develop responsive and interactive web interfaces using HTML, CSS, and JavaScript
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-content">
+                        <div class="service-icon">🗄️</div>
+                        <div class="card-title">Database Development</div>
+                        <p style="color: #64748b;">
+                            Design and manage databases using MySQL and SQL to ensure optimal performance
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-content">
+                        <div class="service-icon">💻</div>
+                        <div class="card-title">Custom Programming</div>
+                        <p style="color: #64748b;">
+                            Write custom programs using Python and C++ to solve complex technical problems
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section-gray">
+        <div class="container">
+            <h2 class="section-title">Projects</h2>
+            <div class="grid grid-3">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Full Stack Web Development Project</div>
+                        <div class="card-description">Web application using Laravel and MySQL</div>
+                    </div>
+                    <div class="card-content">
+                        <p style="color: #64748b; margin-bottom: 16px;">
+                            Developed a complete web application during training at the National Telecommunications Institute
+                        </p>
+                        <div style="margin-bottom: 16px;">
+                            <span class="badge badge-secondary">Laravel</span>
+                            <span class="badge badge-secondary">MySQL</span>
+                            <span class="badge badge-secondary">JavaScript</span>
+                        </div>
+                        <a href="#" class="btn btn-outline">🔗 View Project</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Interactive Web Interface</div>
+                        <div class="card-description">Responsive design using HTML and CSS</div>
+                    </div>
+                    <div class="card-content">
+                        <p style="color: #64748b; margin-bottom: 16px;">Developed a responsive and user-friendly web interface</p>
+                        <div style="margin-bottom: 16px;">
+                            <span class="badge badge-secondary">HTML</span>
+                            <span class="badge badge-secondary">CSS</span>
+                            <span class="badge badge-secondary">JavaScript</span>
+                        </div>
+                        <a href="#" class="btn btn-outline">🔗 View Project</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Python Application</div>
+                        <div class="card-description">Program for solving technical problems</div>
+                    </div>
+                    <div class="card-content">
+                        <p style="color: #64748b; margin-bottom: 16px;">Developed an application using Python for data processing</p>
+                        <div style="margin-bottom: 16px;">
+                            <span class="badge badge-secondary">Python</span>
+                            <span class="badge badge-secondary">Data Processing</span>
+                        </div>
+                        <a href="#" class="btn btn-outline">🔗 View Project</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section class="section-white">
+        <div class="container">
+            <h2 class="section-title">Achievements</h2>
+            <div class="grid grid-4">
+                <div class="achievement">
+                    <div class="achievement-icon">👥</div>
+                    <div class="achievement-number">3</div>
+                    <p class="achievement-label">Completed Professional Training</p>
+                </div>
+                <div class="achievement">
+                    <div class="achievement-icon">💻</div>
+                    <div class="achievement-number">5+</div>
+                    <p class="achievement-label">Programming Languages Mastered</p>
+                </div>
+                <div class="achievement">
+                    <div class="achievement-icon">⏰</div>
+                    <div class="achievement-number">100+</div>
+                    <p class="achievement-label">Hours of Practical Training</p>
+                </div>
+                <div class="achievement">
+                    <div class="achievement-icon">💬</div>
+                    <div class="achievement-number">B2</div>
+                    <p class="achievement-label">English Language Level</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feedback Section -->
+    <section class="section-gray">
+        <div class="container">
+            <h2 class="section-title">Client Feedback</h2>
+            <div class="grid grid-3">
+                <div class="card">
+                    <div class="card-content">
+                        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px;">
+                            <div style="width: 48px; height: 48px; background: #dbeafe; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #2563eb; font-weight: 600;">AM</div>
+                            <div>
+                                <h4 style="font-weight: 600; color: #1e293b;">Ahmed Mohamed</h4>
+                                <p style="font-size: 14px; color: #94a3b8;">Project Manager</p>
+                            </div>
+                        </div>
+                        <p style="color: #64748b; font-style: italic;">
+                            "Shahd is a talented and dedicated developer. She showed excellent technical skills and ability to learn quickly."
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-content">
+                        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px;">
+                            <div style="width: 48px; height: 48px; background: #dbeafe; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #2563eb; font-weight: 600;">SA</div>
+                            <div>
+                                <h4 style="font-weight: 600; color: #1e293b;">Sara Ali</h4>
+                                <p style="font-size: 14px; color: #94a3b8;">Senior Developer</p>
+                            </div>
+                        </div>
+                        <p style="color: #64748b; font-style: italic;">
+                            "Working with Shahd was a great experience. She has a deep understanding of web development and meets deadlines."
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-content">
+                        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px;">
+                            <div style="width: 48px; height: 48px; background: #dbeafe; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #2563eb; font-weight: 600;">MH</div>
+                            <div>
+                                <h4 style="font-weight: 600; color: #1e293b;">Mohamed Hassan</h4>
+                                <p style="font-size: 14px; color: #94a3b8;">Technical Trainer</p>
+                            </div>
+                        </div>
+                        <p style="color: #64748b; font-style: italic;">
+                            "Shahd is an outstanding student who shows genuine passion for programming. I expect a bright future for her in technology."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-white">
+        <div class="container">
+            <h2 class="section-title">Contact Me</h2>
+            <div class="contact-grid">
+                <div>
+                    <h3 style="font-size: 20px; font-weight: 600; color: #1e293b; margin-bottom: 24px;">Contact Information</h3>
+                    <div style="margin-bottom: 16px;">
+                        <div style="display: flex; align-items: center; gap: 16px;">
+                            <div style="width: 48px; height: 48px; background: #dbeafe; border-radius: 8px; display: flex; align-items: center; justify-content: center;">✉️</div>
+                            <div>
+                                <p style="font-weight: 500; color: #1e293b;">Email</p>
+                                <p style="color: #64748b;">shahd.mousa.alngar@gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 16px;">
+                        <div style="display: flex; align-items: center; gap: 16px;">
+                            <div style="width: 48px; height: 48px; background: #dbeafe; border-radius: 8px; display: flex; align-items: center; justify-content: center;">📞</div>
+                            <div>
+                                <p style="font-weight: 500; color: #1e293b;">Phone Number</p>
+                                <p style="color: #64748b;">+201144911553</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 16px;">
+                        <div style="display: flex; align-items: center; gap: 16px;">
+                            <div style="width: 48px; height: 48px; background: #dbeafe; border-radius: 8px; display: flex; align-items: center; justify-content: center;">📍</div>
+                            <div>
+                                <p style="font-weight: 500; color: #1e293b;">Location</p>
+                                <p style="color: #64748b;">Cairo, Egypt</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div style="display: flex; align-items: center; gap: 16px;">
+                            <div style="width: 48px; height: 48px; background: #dbeafe; border-radius: 8px; display: flex; align-items: center; justify-content: center;">💼</div>
+                            <div>
+                                <p style="font-weight: 500; color: #1e293b;">LinkedIn</p>
+                                <a href="https://www.linkedin.com/in/shahd-mousa-a566382a5" style="color: #2563eb; text-decoration: none;">linkedin.com/in/shahd-mousa-a566382a5</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 style="font-size: 20px; font-weight: 600; color: #1e293b; margin-bottom: 24px;">Send Message</h3>
+                    <form>
+                        <div class="form-group">
+                            <label class="form-label">Name</label>
+                            <input type="text" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Subject</label>
+                            <input type="text" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Message</label>
+                            <textarea class="form-input"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2025 Shahd Mousa Mousa. All rights reserved.</p>
+            <p class="footer-secondary">Thank you for visiting my portfolio</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission handler
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! I will get back to you soon.');
+        });
+    </script>
+</body>
+</html>
